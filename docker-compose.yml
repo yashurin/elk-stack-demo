@@ -16,7 +16,9 @@ services:
       - elk-net
 
   producer:
-    build: ./producer
+    build:
+      context: .
+      dockerfile: producer/Dockerfile
     container_name: producer
     depends_on:
       rabbitmq:
@@ -30,7 +32,9 @@ services:
       - LOGSTASH_HOST=logstash
 
   consumer:
-    build: ./consumer
+    build:
+      context: .
+      dockerfile: consumer/Dockerfile
     container_name: consumer
     depends_on:
       rabbitmq:
